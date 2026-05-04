@@ -1,0 +1,23 @@
+resources:
+  jobs:
+    transform_sale_transaction:
+      name: transform_sale_transaction
+
+      trigger:
+        periodic:
+          interval: 1
+          unit: DAYS
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+
+      tasks:
+        - task_key: transform
+          notebook_task:
+            notebook_path: ../src/main.ipynb
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
